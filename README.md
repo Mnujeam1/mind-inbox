@@ -1,25 +1,31 @@
 # Mind Inbox
 
-A minimal AI-powered thought capture and retrieval app designed to make personal notes fast to record and easy to query later.
+**Status:** Experimental MVP
 
-## What it does
+Mind Inbox is a minimal AI-assisted thought capture and retrieval app designed to make personal notes fast to record and easy to query later.
 
-Mind Inbox turns a simple stream of thoughts into a searchable personal knowledge layer.
+## Product Idea
 
-- Capture thoughts instantly with a focused text input
-- Record thoughts by voice
-- Review entries in a clean chronological timeline
-- Ask questions across previously captured notes
-- Use AI retrieval to summarize relevant thoughts and surface key points
-- Work comfortably on both mobile and desktop
+Most note-taking systems eventually create another organization task. Mind Inbox explores a different model: capture first, retrieve intelligently later.
 
-## Product principles
+The product turns a simple stream of thoughts into a searchable personal knowledge layer without requiring folders, complex workspaces, or manual taxonomy.
 
-- Fast capture with as little friction as possible
-- Calm, minimal interface
-- No complex workspace or folder structure
-- Retrieval should be more useful than manual organization
-- Personal content stays private by design
+## Key Capabilities
+
+- Fast text capture
+- Voice-based thought capture
+- Chronological history
+- AI-assisted retrieval across captured notes
+- Summaries and key-point extraction
+- Responsive mobile and desktop experience
+
+## Product Principles
+
+- Minimize friction at capture time
+- Keep the interface calm and focused
+- Prefer retrieval over manual organization
+- Avoid unnecessary workspace complexity
+- Treat personal content as private by design
 
 ## Stack
 
@@ -32,10 +38,10 @@ Mind Inbox turns a simple stream of thoughts into a searchable personal knowledg
 - AI-assisted retrieval and summarization
 - Voice transcription integration
 
-## Status
+## Current Status
 
-Core MVP functionality is implemented and tested, including thought capture, history, voice input, AI retrieval, and responsive behavior.
+Core MVP functionality is implemented and tested. The project remains experimental and is being used to evaluate whether retrieval-first personal knowledge management is more useful than traditional manual organization.
 
-## Why this project exists
+## Scope Boundary
 
-Most note systems create another organization task. Mind Inbox explores a different model: capture first, retrieve intelligently later.
+This repository represents a product experiment, not a claim of production-scale deployment or commercial readiness.
