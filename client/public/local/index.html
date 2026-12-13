@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A private thought inbox with explainable Arabic–English recall. Try it without an account or API key.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; frame-src 'none'; object-src 'none'">
+<link rel="stylesheet" href="./style.css">
+<title>Mind Inbox | Local Recall</title>
+</head>
+<body>
+<main class="paper">
+<header class="mast"><a href="https://github.com/Mnujeam1/mind-inbox">Mind Inbox</a><span><i></i> On this browser</span></header>
+<section class="intro" aria-labelledby="title">
+<p class="edition">Local Recall</p>
+<h1 id="title">Catch the thought.<br>Find it in either language.</h1>
+<p class="lede">Write in Arabic or English. Search in either when you remember the idea but not the words.</p>
+</section>
+<section class="panel" aria-label="Your notebook">
+<div class="tools">
+<div class="switch" aria-label="Notebook actions"><button id="captureTab" aria-pressed="true">Capture</button><button id="recallTab" aria-pressed="false">Recall</button></div>
+<button id="sample" class="text-button" aria-pressed="false">Try sample notes</button>
+</div>
+<form id="captureForm">
+<label for="thought">What do you want to remember?</label>
+<textarea id="thought" dir="auto" rows="3" maxlength="3000" placeholder="A thought, an idea, something to come back to…"></textarea>
+<div class="form-foot"><span>Saved in this browser, not sent to a server.</span><button class="primary" type="submit">Save thought</button></div>
+</form>
+<form id="recallForm" hidden>
+<label for="query">What are you looking for?</label>
+<div class="query-row"><input id="query" dir="auto" type="search" maxlength="300" placeholder="Try: وش صار على اعتماد الإيصال؟"><button class="primary" type="submit">Find notes</button></div>
+<p class="hint">Matching words are shown with every result. No generated answers.</p>
+</form>
+<p id="status" role="status" hidden></p>
+</section>
+<section class="history" aria-labelledby="historyTitle">
+<div class="history-head"><h2 id="historyTitle">Recent thoughts</h2><button id="export" class="text-button" disabled>Export Markdown</button></div>
+<ul id="notes"></ul>
+</section>
+<footer>Notes stay on this browser profile. Export before clearing browser data. Anyone with access to this profile may be able to read them.</footer>
+</main>
+<noscript>Local Recall requires JavaScript to save notes on this device.</noscript>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
