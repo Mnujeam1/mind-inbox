@@ -1,47 +1,48 @@
 # Mind Inbox
 
-**Status:** Experimental MVP
+**Catch the thought. Find it in either language.**
 
-Mind Inbox is a minimal AI-assisted thought capture and retrieval app designed to make personal notes fast to record and easy to query later.
+Mind Inbox is an experimental thought inbox for people who switch between Arabic and English. Write a note without picking a folder. Later, search in the other language and see the original note and the words that matched.
 
-## Product Idea
+## Try the local notebook
 
-Most note-taking systems eventually create another organization task. Mind Inbox explores a different model: capture first, retrieve intelligently later.
+No account, database, API key, or package installation. Serve the static files with Python 3:
 
-The product turns a simple stream of thoughts into a searchable personal knowledge layer without requiring folders, complex workspaces, or manual taxonomy.
+```sh
+git clone https://github.com/Mnujeam1/mind-inbox.git
+cd mind-inbox
+python3 -m http.server 8080 --bind 127.0.0.1 --directory client/public
+```
 
-## Key Capabilities
+Open [Local Recall](http://127.0.0.1:8080/local/). Select **Try sample notes**. The query `اعتماد الإيصال` finds a note containing “the receipt was approved.” Then try `pump maintenance` or search for a word from a note you added yourself.
 
-- Fast text capture
-- Voice-based thought capture
-- Chronological history
-- AI-assisted retrieval across captured notes
-- Summaries and key-point extraction
-- Responsive mobile and desktop experience
+- **Capture:** Arabic and English text, stored in this browser profile.
+- **Recall:** Arabic spelling normalization, a small bilingual concept dictionary, and explainable keyword ranking. It is not an LLM, translator, or full semantic search.
+- **Take it with you:** Export your notes to Markdown with internal links between notes sharing supported topics. No lock-in.
+- **Sample mode:** Built-in fictional notes, kept separate from personal notes.
 
-## Product Principles
+Local Recall does not send your notes to a server. It does not encrypt them, sync them, or back them up. Clearing browser data or changing origin can make saved notes unavailable; export first. For now the local notebook is text-only.
 
-- Minimize friction at capture time
-- Keep the interface calm and focused
-- Prefer retrieval over manual organization
-- Avoid unnecessary workspace complexity
-- Treat personal content as private by design
+## Repository layout
 
-## Stack
+| Path | Purpose |
+| --- | --- |
+| `client/public/local/` | Standalone notebook: HTML, CSS and JavaScript modules |
+| `test/local-recall.test.mjs` | Local recall, storage and Markdown tests |
+| `client/src/`, `server/`, `drizzle/` | Separate, original React/tRPC/MySQL experiment with managed sign-in and provider-backed features |
 
-- TypeScript
-- React
-- Vite
-- Tailwind CSS
-- tRPC
-- Drizzle ORM
-- AI-assisted retrieval and summarization
-- Voice transcription integration
+The original server experiment is **not** needed for Local Recall and does **not** make the same local-only privacy promise. Its provider integrations are not part of the supported quickstart.
 
-## Current Status
+```sh
+node --test test/local-recall.test.mjs
+```
 
-Core MVP functionality is implemented and tested. The project remains experimental and is being used to evaluate whether retrieval-first personal knowledge management is more useful than traditional manual organization.
+## Contribute
 
-## Scope Boundary
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). A good first contribution is a fictional Arabic/English search example that fails today and a focused regression test. Please do not attach your real notes, voice recordings, or credentials to an issue.
 
-This repository represents a product experiment, not a claim of production-scale deployment or commercial readiness.
+The project is early: we do not claim adoption or production readiness. See [ROADMAP.md](ROADMAP.md) for the release scope and what we want to measure next.
+
+## License
+
+[MIT](LICENSE) for project-owned code. Third-party libraries, assets and imported code remain subject to their applicable licenses.

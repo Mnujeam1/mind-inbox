@@ -132,6 +132,9 @@ export default function Home() {
           >
             Sign In
           </Button>
+          <a href="/local/index.html" className="mt-4 inline-block text-sm underline underline-offset-4">
+            Try Local Recall without an account
+          </a>
         </div>
       </div>
     );
