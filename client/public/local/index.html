@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="description" content="A private thought inbox with explainable Arabic–English recall. Try it without an account or API key.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; frame-src 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; frame-src 'none'; object-src 'none'; connect-src https: http://localhost:* http://127.0.0.1:*">
 <link rel="stylesheet" href="./style.css">
 <title>Mind Inbox | Local Recall</title>
 </head>
@@ -13,19 +13,19 @@
 <main class="paper">
 <header class="mast"><a href="https://github.com/Mnujeam1/mind-inbox">Mind Inbox</a><span><i></i> On this browser</span></header>
 <section class="intro" aria-labelledby="title">
-<p class="edition">Local Recall</p>
-<h1 id="title">Catch the thought.<br>Find it in either language.</h1>
-<p class="lede">Write in Arabic or English. Search in either when you remember the idea but not the words.</p>
+<p class="edition">Your private notebook</p>
+<h1 id="title">See what your thoughts connect to.</h1>
+<p class="lede">Capture in Arabic or English, find what you meant, and follow the connections in your own notes.</p>
 </section>
 <section class="panel" aria-label="Your notebook">
 <div class="tools">
-<div class="switch" aria-label="Notebook actions"><button id="captureTab" aria-pressed="true">Capture</button><button id="recallTab" aria-pressed="false">Recall</button></div>
+<div class="switch" aria-label="Notebook actions"><button id="captureTab" aria-pressed="true">Capture</button><button id="recallTab" aria-pressed="false">Recall</button><button id="mapTab" aria-pressed="false">Map</button><button id="reviewTab" aria-pressed="false">Review</button><button id="askTab" aria-pressed="false">Ask AI</button></div>
 <button id="sample" class="text-button" aria-pressed="false">Explore Memory Trails</button>
 </div>
 <form id="captureForm">
 <label for="thought">What do you want to remember?</label>
 <textarea id="thought" dir="auto" rows="3" maxlength="3000" placeholder="A thought, an idea, something to come back to…"></textarea>
-<div class="form-foot"><span>Saved in this browser, not sent to a server.</span><button class="primary" type="submit">Save thought</button></div>
+<div class="form-foot"><span>Optional: add a #tag to connect notes on purpose.</span><button id="saveThought" class="primary" type="submit">Save thought</button><button id="cancelEdit" class="text-button" type="button" hidden>Cancel</button></div>
 </form>
 <section id="trails" class="trails" aria-label="Fictional sample searches" hidden>
 <p><strong>Memory Trails</strong> · Pick a clue, then follow a connection.</p>
@@ -33,16 +33,52 @@
 </section>
 <form id="recallForm" hidden>
 <label for="query">What are you looking for?</label>
-<div class="query-row"><input id="query" dir="auto" type="search" maxlength="300" placeholder="Try: وين تذكرة القطار؟"><button class="primary" type="submit">Find notes</button></div>
+<div class="query-row"><input id="query" dir="auto" type="search" maxlength="300" placeholder="Search in Arabic or English"><button class="primary" type="submit">Find notes</button></div>
 <p class="hint">Matching words are shown with every result. No generated answers.</p>
 </form>
+<section id="mapPanel" class="personal-view" hidden aria-labelledby="mapTitle">
+ <div class="view-heading"><h2 id="mapTitle">Memory map</h2><label>Focus note <select id="mapPicker"></select></label></div>
+ <div id="mapStage" class="map-stage"></div>
+ <div id="mapDetail" class="map-detail"></div>
+</section>
+<section id="reviewPanel" class="personal-view" hidden aria-labelledby="reviewTitle">
+ <div class="view-heading"><h2 id="reviewTitle">Resurface a thought</h2><span id="reviewCount"></span></div>
+ <div id="reviewCard" class="review-card"></div>
+</section>
+<section id="askPanel" class="personal-view" hidden aria-labelledby="askTitle">
+ <div class="view-heading"><h2 id="askTitle">Ask your notebook</h2></div>
+ <p class="hint">Optional. Use your own local or HTTPS AI gateway with an OpenAI-compatible Chat Completions endpoint. Your provider's API key stays in the gateway, not here.</p>
+ <details><summary>AI gateway settings</summary>
+  <div class="gateway-grid">
+   <label>Gateway endpoint <input id="endpoint" type="url" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:8766/v1/chat/completions"></label>
+   <label>Model ID <input id="modelId" type="text" maxlength="150" autocomplete="off" spellcheck="false" placeholder="Your provider's model ID"></label>
+   <label>Gateway access token (not provider key) <input id="gatewayToken" type="password" maxlength="256" autocomplete="off" spellcheck="false"></label>
+  </div>
+  <p class="hint">Connection details are only used in this tab. <a href="https://github.com/Mnujeam1/mind-inbox/blob/main/AI-GATEWAY.md">Gateway setup</a>.</p>
+ </details>
+ <label>Question <textarea id="question" dir="auto" rows="2" maxlength="2000" placeholder="What themes connect these notes?"></textarea></label>
+ <details open><summary>Choose up to 6 notes</summary><div id="askSources" class="ask-sources"></div></details>
+ <button id="previewAsk" class="primary" type="button">Preview request</button>
+ <section id="askPreview" class="ask-preview" hidden aria-label="Data leaving this browser">
+  <p id="askDestination"></p><pre id="askPayload" dir="auto"></pre>
+  <button id="sendAsk" class="primary" type="button">Send selected text</button>
+  <button id="cancelAsk" class="text-button" type="button">Clear preview</button>
+ </section>
+ <div id="askAnswer" aria-live="polite"></div>
+</section>
 <p id="status" role="status" hidden></p>
 </section>
 <section class="history" aria-labelledby="historyTitle">
-<div class="history-head"><h2 id="historyTitle">Recent thoughts</h2><button id="export" class="text-button" disabled>Export Markdown</button></div>
+<div class="history-head"><h2 id="historyTitle">Recent thoughts</h2><details class="data-tools"><summary>Notebook files</summary><div>
+<button id="export" class="text-button" disabled>Export Markdown</button>
+<button id="backup" class="text-button" disabled>Back up JSON</button>
+<button id="importBackup" class="text-button">Restore or merge JSON</button>
+<input id="backupFile" type="file" accept=".json,application/json" hidden>
+</div></details></div>
+<section id="importPreview" hidden aria-label="Backup import preview"></section>
 <ul id="notes"></ul>
 </section>
-<footer>Notes stay on this browser profile. Export before clearing browser data. Anyone with access to this profile may be able to read them.</footer>
+<footer>Notes stay in this browser unless you export them or send selected text to your AI gateway. Back up before clearing browser data. Local storage is not encrypted.</footer>
 </main>
 <noscript>Local Recall requires JavaScript to save notes on this device.</noscript>
 <script type="module" src="./app.mjs"></script>

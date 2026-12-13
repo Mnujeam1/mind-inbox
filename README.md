@@ -6,7 +6,7 @@
 
 Mind Inbox is an experimental thought inbox for people who switch between Arabic and English. Write a note without picking a folder. Later, search in the other language and see the original note and the words that matched.
 
-![Memory Trails: an Arabic train-ticket clue finds the original English note](docs/local-recall-demo.png)
+![Personal Memory Map centered on a notebook thought, with interactive links to nearby notes](docs/personal-memory-map.png)
 
 ## Try the local notebook
 
@@ -25,7 +25,14 @@ Open [the fictional Memory Trails demo](http://127.0.0.1:8080/local/?demo=1). Ta
 - **Take it with you:** Export your notes to Markdown with internal links between notes sharing supported topics. No lock-in.
 - **Memory Trails:** Three guided fictional searches show how a clue matches exact words in another language. Expand an original note to explore related thoughts, based on shared dictionary topics. No invented connections.
 
-Local Recall does not send your notes to a server. It does not encrypt them, sync them, or back them up. Clearing browser data or changing origin can make saved notes unavailable; export first. For now the local notebook is text-only.
+Local Recall does not send your notes anywhere unless you explicitly use the optional Ask AI send action. It does not encrypt them, sync them, or back them up. Clearing browser data or changing origin can make saved notes unavailable; export first. For now the local notebook is text-only.
+
+## Your personal notebook
+
+- **Memory Map:** choose any saved note as the center. Follow links based on shared bilingual concepts, distinctive words or a deliberate `#tag`. Every connection shows its reasons.
+- **Capture and review:** edit or pin notes, then resurface older notes and mark them reviewed. Sample mode never enters your notebook.
+- **Files you own:** export linked Markdown or make a JSON backup and merge it on another device. Import does not overwrite existing notes. There is no automatic sync.
+- **Ask AI:** choose the notes and inspect the exact question and note text before sending to your own OpenAI-compatible gateway. [Set up a local or compatible gateway](AI-GATEWAY.md); model keys stay at the gateway.
 
 ## Repository layout
 
@@ -38,7 +45,7 @@ Local Recall does not send your notes to a server. It does not encrypt them, syn
 The original server experiment is **not** needed for Local Recall and does **not** make the same local-only privacy promise. Its provider integrations are not part of the supported quickstart.
 
 ```sh
-node --test test/local-recall.test.mjs
+node --test test/*.test.mjs
 ```
 
 ## Contribute

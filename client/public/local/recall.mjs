@@ -40,6 +40,9 @@ function terms(value) {
     .filter(t=>t.normalized && !stop.has(t.normalized))
     .map(t=>({...t,key:concept(t.normalized)}));
 }
+export function relationshipTerms(value) {
+  return terms(value).map(t=>({...t,known:knownConcepts.has(t.key)}));
+}
 export function recall(query, notes) {
   const unique = list => [...new Map(list.map(t=>[t.key,t])).values()];
   const wanted = unique(terms(query)).slice(0,20);
