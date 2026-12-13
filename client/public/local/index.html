@@ -20,16 +20,20 @@
 <section class="panel" aria-label="Your notebook">
 <div class="tools">
 <div class="switch" aria-label="Notebook actions"><button id="captureTab" aria-pressed="true">Capture</button><button id="recallTab" aria-pressed="false">Recall</button></div>
-<button id="sample" class="text-button" aria-pressed="false">Try sample notes</button>
+<button id="sample" class="text-button" aria-pressed="false">Explore Memory Trails</button>
 </div>
 <form id="captureForm">
 <label for="thought">What do you want to remember?</label>
 <textarea id="thought" dir="auto" rows="3" maxlength="3000" placeholder="A thought, an idea, something to come back to…"></textarea>
 <div class="form-foot"><span>Saved in this browser, not sent to a server.</span><button class="primary" type="submit">Save thought</button></div>
 </form>
+<section id="trails" class="trails" aria-label="Fictional sample searches" hidden>
+<p><strong>Memory Trails</strong> · Pick a clue, then follow a connection.</p>
+<div id="trailButtons" class="trail-buttons"></div>
+</section>
 <form id="recallForm" hidden>
 <label for="query">What are you looking for?</label>
-<div class="query-row"><input id="query" dir="auto" type="search" maxlength="300" placeholder="Try: وش صار على اعتماد الإيصال؟"><button class="primary" type="submit">Find notes</button></div>
+<div class="query-row"><input id="query" dir="auto" type="search" maxlength="300" placeholder="Try: وين تذكرة القطار؟"><button class="primary" type="submit">Find notes</button></div>
 <p class="hint">Matching words are shown with every result. No generated answers.</p>
 </form>
 <p id="status" role="status" hidden></p>

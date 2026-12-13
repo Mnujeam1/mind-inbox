@@ -4,7 +4,7 @@
 
 Mind Inbox is an experimental thought inbox for people who switch between Arabic and English. Write a note without picking a folder. Later, search in the other language and see the original note and the words that matched.
 
-![Sample mode: searching for approval of a receipt in Arabic finds the original English note](docs/local-recall-demo.png)
+![Memory Trails: an Arabic train-ticket clue finds the original English note](docs/local-recall-demo.png)
 
 ## Try the local notebook
 
@@ -16,12 +16,12 @@ cd mind-inbox
 python3 -m http.server 8080 --bind 127.0.0.1 --directory client/public
 ```
 
-Open [Local Recall](http://127.0.0.1:8080/local/). Select **Try sample notes**. The query `اعتماد الإيصال` finds a note containing “the receipt was approved.” Then try `pump maintenance` or search for a word from a note you added yourself.
+Open [the fictional Memory Trails demo](http://127.0.0.1:8080/local/?demo=1). Tap **تذكرة القطار**: an Arabic clue surfaces an English note about a train ticket. Tap **Follow a connection** to see another note linked by a shared topic. Or try **Lemon recipe** to find an Arabic recipe. The demo does not open your personal notebook until you explicitly exit sample mode.
 
-- **Capture:** Arabic and English text, stored in this browser profile.
+- **Capture:** Arabic and English text, stored in this browser profile. Delete a single note with confirmation.
 - **Recall:** Arabic spelling normalization, a small bilingual concept dictionary, and explainable keyword ranking. It is not an LLM, translator, or full semantic search.
 - **Take it with you:** Export your notes to Markdown with internal links between notes sharing supported topics. No lock-in.
-- **Sample mode:** Built-in fictional notes, kept separate from personal notes.
+- **Memory Trails:** Three guided fictional searches show how a clue matches exact words in another language. Expand an original note to explore related thoughts, based on shared dictionary topics. No invented connections.
 
 Local Recall does not send your notes to a server. It does not encrypt them, sync them, or back them up. Clearing browser data or changing origin can make saved notes unavailable; export first. For now the local notebook is text-only.
 
