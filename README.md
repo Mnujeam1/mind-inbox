@@ -2,6 +2,8 @@
 
 **Catch the thought. Find it in either language.**
 
+[**Try the live demo**](https://mind-inbox.mnujeam.chatgpt.site/?demo=1) · Three fictional Memory Trails. No account needed.
+
 Mind Inbox is an experimental thought inbox for people who switch between Arabic and English. Write a note without picking a folder. Later, search in the other language and see the original note and the words that matched.
 
 ![Memory Trails: an Arabic train-ticket clue finds the original English note](docs/local-recall-demo.png)
