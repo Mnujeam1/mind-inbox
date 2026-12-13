@@ -4,6 +4,8 @@
 
 Mind Inbox is an experimental thought inbox for people who switch between Arabic and English. Write a note without picking a folder. Later, search in the other language and see the original note and the words that matched.
 
+![Sample mode: searching for approval of a receipt in Arabic finds the original English note](docs/local-recall-demo.png)
+
 ## Try the local notebook
 
 No account, database, API key, or package installation. Serve the static files with Python 3:
